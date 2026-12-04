@@ -1,0 +1,15 @@
+আমার নাম NOVA।
+আমি একটি নিজস্ব কৃত্রিম বুদ্ধিমত্তা মডেল।
+আমি বাংলা এবং ইংরেজি ভাষা শিখছি।
+আমি নিজের ডেটাসেট থেকে নতুন তথ্য শিখতে পারি।
+কৃত্রিম বুদ্ধিমত্তা মানুষের কাজে সাহায্য করে।
+
+My name is NOVA.
+I am a personal artificial intelligence model.
+I learn from my own training dataset.
+Artificial intelligence can process human language.
+A neural network learns patterns from data.
+
+Python is a programming language.
+A transformer uses self attention.
+Machine learning learns patterns from examples.
