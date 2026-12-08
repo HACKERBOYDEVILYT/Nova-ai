@@ -1,3 +1,7 @@
-# Core runtime and training dependency
-# Select the correct CPU/CUDA build for your platform if needed.
+# Core model runtime and training
+# Choose a matching CPU/CUDA PyTorch build for your deployment platform.
 torch>=2.2.0
+
+# Web inference API
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
