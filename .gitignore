@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Model artifacts and generated local data
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+nova_vocab.json
+nova_memory.json
+nova_config.json
+
+# Local datasets (keep only explicitly curated demo files)
+dataset/raw/
+dataset/validation.txt
+dataset/test.txt
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/
