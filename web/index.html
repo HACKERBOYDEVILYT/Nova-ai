@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <title>NOVA ZERO — AI Chat</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#27205a 0,#101326 36%,#080b14 75%);color:#f4f5ff;min-height:100vh;display:grid;place-items:center;padding:18px}
+    .shell{width:min(760px,100%);height:min(850px,calc(100dvh - 36px));min-height:540px;border:1px solid #ffffff20;background:#0d1120dd;backdrop-filter:blur(18px);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 90px #0008}
+    header{padding:22px 24px;border-bottom:1px solid #ffffff14;display:flex;align-items:center;gap:14px}
+    .orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#b6a6ff 12%,#7148ff 42%,#17112e 75%);box-shadow:0 0 28px #865cff99}
+    h1{font-size:18px;margin:0;letter-spacing:.08em}header p{margin:4px 0 0;color:#a7acc4;font-size:12px}
+    #status{margin-left:auto;font-size:11px;color:#f6c86a;background:#f6c86a18;padding:7px 10px;border-radius:20px}
+    #messages{padding:22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+    .msg{max-width:85%;padding:13px 16px;border-radius:17px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+    .bot{align-self:flex-start;background:#171d32;border:1px solid #ffffff12;border-bottom-left-radius:5px}
+    .user{align-self:flex-end;background:linear-gradient(135deg,#6246d9,#8b4bd4);border-bottom-right-radius:5px}
+    .welcome{color:#c5c9dc;text-align:center;margin:auto;max-width:420px;line-height:1.8}.welcome strong{color:#fff;font-size:22px;display:block;margin-bottom:8px}
+    form{padding:16px;border-top:1px solid #ffffff14;display:flex;gap:10px}
+    textarea{flex:1;resize:none;max-height:120px;min-height:48px;border:1px solid #ffffff20;background:#090d19;color:#fff;border-radius:14px;padding:13px 14px;font:inherit;outline:none}
+    textarea:focus{border-color:#9278ff}button{border:0;border-radius:14px;background:#7857ef;color:white;font-weight:700;padding:0 20px;cursor:pointer}button:disabled{opacity:.5;cursor:wait}
+    .hint{padding:0 18px 12px;color:#747c99;font-size:10px;text-align:center}
+    @media(max-width:520px){body{padding:0}.shell{height:100dvh;min-height:0;border:0;border-radius:0}header{padding:17px}.msg{max-width:92%}form{padding:12px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="orb"></div>
+      <div><h1>NOVA ZERO</h1><p>Scratch-built Transformer · Private inference server</p></div>
+      <span id="status">সার্ভার যাচাই হচ্ছে</span>
+    </header>
+    <section id="messages" aria-live="polite">
+      <div class="welcome" id="welcome"><strong>স্বাগতম NOVA ZERO-তে</strong>তোমার নিজের তৈরি AI মডেলের সঙ্গে কথা বলো। শুরু করতে নিচে মেসেজ লেখো।</div>
+    </section>
+    <form id="chat-form">
+      <textarea id="message" rows="1" maxlength="1200" placeholder="এখানে মেসেজ লেখো..." required></textarea>
+      <button id="send" type="submit">পাঠাও</button>
+    </form>
+    <div class="hint">NOVA ZERO এখনো পরীক্ষামূলক। উত্তর মডেলের training data ও checkpoint-এর ওপর নির্ভরশীল।</div>
+  </main>
+<script>
+const messages=document.getElementById("messages"),form=document.getElementById("chat-form"),input=document.getElementById("message"),send=document.getElementById("send"),statusEl=document.getElementById("status"),welcome=document.getElementById("welcome");
+function addMessage(text,role){if(welcome)welcome.remove();const el=document.createElement("div");el.className="msg "+role;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
+async function checkHealth(){try{const r=await fetch("/api/health");const d=await r.json();statusEl.textContent=d.ready?"মডেল প্রস্তুত":"মডেল এখনো train হয়নি";statusEl.style.color=d.ready?"#7de5b0":"#f6c86a"}catch{statusEl.textContent="সার্ভার সংযোগ নেই"}}
+form.addEventListener("submit",async e=>{e.preventDefault();const message=input.value.trim();if(!message||send.disabled)return;addMessage(message,"user");input.value="";send.disabled=true;send.textContent="অপেক্ষা...";const pending=addMessage("NOVA উত্তর তৈরি করছে...","bot");try{const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,max_new_tokens:160,temperature:.8,top_k:40})});const data=await response.json();if(!response.ok)throw new Error(data.detail||"অনুরোধ ব্যর্থ হয়েছে");pending.textContent=data.reply||"(খালি উত্তর)"}catch(err){pending.textContent="সমস্যা: "+err.message}finally{send.disabled=false;send.textContent="পাঠাও";input.focus()}});
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+checkHealth();
+</script>
+</body>
+</html>
