@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nova-zero
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn web_api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: NOVA_CHECKPOINT
+        value: checkpoints/best.pt
+      - key: NOVA_TOKENIZER
+        value: nova_vocab.json
