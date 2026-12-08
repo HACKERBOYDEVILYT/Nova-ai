@@ -100,6 +100,19 @@ Optional environment variables:
 
 If the checkpoint or tokenizer is absent, the website still loads and shows that the model is awaiting training; chat requests return HTTP 503. It does not silently serve random untrained weights.
 
+## Host the frontend on GitHub Pages
+
+The static Bengali chat interface can be hosted free with GitHub Pages. A GitHub Actions workflow is included at `.github/workflows/pages.yml`; it publishes the contents of `web/` whenever that folder changes on `main`.
+
+1. Open the repository **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Open **Actions → Deploy NOVA ZERO frontend to GitHub Pages** and check the deployment run.
+4. After a successful run, the website URL is shown in the workflow's deployment environment. It normally has the form `https://HACKERBOYDEVILYT.github.io/Nova-ai/`.
+
+GitHub Pages hosts only the static frontend. It cannot run the Python/FastAPI server or PyTorch model. Until a separate backend is deployed, the page will display a server-connection message when you try to chat.
+
+When a backend is available, set its base URL in `web/index.html` by defining `window.NOVA_API_BASE = "https://YOUR-BACKEND-DOMAIN"` before the main chat script. The backend must allow the GitHub Pages origin through CORS. Do not put API secrets in this public frontend.
+
 ## Deploy to Render
 
 1. Push this repository to GitHub.
