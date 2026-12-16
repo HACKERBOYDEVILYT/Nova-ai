@@ -1,7 +1,6 @@
-# Core model runtime and training
-# Choose a matching CPU/CUDA PyTorch build for your deployment platform.
-torch>=2.2.0
-
-# Web inference API
-fastapi>=0.115.0
-uvicorn[standard]>=0.30.0
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+openai>=1.50,<3
+google-genai>=1.0,<2
+pydantic>=2.8,<3
+python-dotenv>=1.0,<2
