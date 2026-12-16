@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: jarvis-x
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: JARVIS_DB_PATH
+        value: /var/data/jarvis.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: ONEAIAPIKEY
+        sync: false
+      - key: ONEAI_BASE_URL
+        sync: false
+      - key: ONEAI_MODEL
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
