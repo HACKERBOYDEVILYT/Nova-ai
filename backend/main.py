@@ -236,7 +236,10 @@ async def delete_note(note_id: int):
 async def research(payload: ResearchRequest):
     try:
         from ddgs import DDGS
-        results = DDGS().text(payload.query, max_results=6)
+        from starlette.concurrency import run_in_threadpool
+        def search():
+            return list(DDGS().text(payload.query, max_results=6))
+        results = await run_in_threadpool(search)
         items = [{"title": r.get("title", ""), "url": r.get("href", ""),
                   "snippet": r.get("body", "")} for r in results]
         return {"query": payload.query, "results": items}
