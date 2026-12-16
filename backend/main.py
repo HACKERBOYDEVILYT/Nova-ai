@@ -151,13 +151,19 @@ async def _reply_stream(payload: ChatRequest) -> AsyncIterator[str]:
     for provider in order:
         if not providers[provider]:
             continue
+        emitted = False
         try:
             stream = _gemini_stream(history) if provider == "gemini" else _oneai_stream(history)
             async for piece in stream:
+                emitted = True
                 yield piece
             return
         except Exception as exc:
             errors.append(f"{provider}:{type(exc).__name__}")
+            # Fallback is safe only before any text has reached the client.
+            # Retrying after partial output would concatenate two different answers.
+            if emitted:
+                raise RuntimeError("AI provider interrupted after streaming began; " + ", ".join(errors)) from exc
     raise RuntimeError("AI provider failed: " + ", ".join(errors or ["no provider configured"]))
 
 
