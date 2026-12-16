@@ -8,7 +8,7 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: JARVIS_DB_PATH
-        value: /var/data/jarvis.db
+        value: ./data/jarvis.db
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
