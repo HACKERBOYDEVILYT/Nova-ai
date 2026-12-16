@@ -1,19 +1,18 @@
 # JARVIS X
 
-A mobile-first Bengali/English personal AI assistant with a FastAPI backend and installable web app (PWA).
+Mobile-first Bengali/English AI assistant with FastAPI, SQLite conversation memory, Gemini primary + OpenAI-compatible One AI fallback, web research, document extraction, and browser voice input/output.
 
-## Features currently present
-- FastAPI health and chat endpoints
-- Gemini streaming as the primary AI provider
-- Optional OpenAI-compatible One AI provider
-- Server-side API key handling (never expose keys in browser code)
-- Browser speech-to-text where supported
-- Basic API tests and GitHub Actions CI
+## Features
+- Streaming chat with Gemini primary and optional One AI fallback.
+- SQLite-backed chat history and reusable notes.
+- Web search endpoint powered by DuckDuckGo results.
+- Upload and extract TXT, Markdown, CSV, JSON, PDF, DOCX and XLSX files (8 MB limit).
+- Browser speech-to-text where supported and speech synthesis for spoken replies.
+- PWA shell for mobile Safari/compatible browsers.
+- Health endpoint and GitHub Actions tests.
 
-## Run locally
-
-Python 3.11+ is recommended.
-
+## Run
+Python 3.11+:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -21,20 +20,25 @@ pip install -r requirements.txt
 cp .env.example .env
 uvicorn backend.main:app --host 0.0.0.0 --port 8000
 ```
-
 Open http://localhost:8000.
 
-## Environment variables
+## Environment
+- `GEMINI_API_KEY` (primary)
+- `GEMINI_MODEL` (default gemini-2.5-flash)
+- `ONEAIAPIKEY`, `ONEAI_BASE_URL`, `ONEAI_MODEL` (optional fallback; use exact values from provider dashboard)
+- `JARVIS_DB_PATH` (SQLite database file)
+- `CORS_ORIGINS` (comma-separated allowed origins)
 
-- `GEMINI_API_KEY` — Gemini API key (primary provider).
-- `GEMINI_MODEL` — optional Gemini model; defaults to `gemini-2.5-flash`.
-- `ONEAIAPIKEY` — optional One AI API key.
-- `ONEAI_BASE_URL` — exact OpenAI-compatible API base URL supplied by the One AI provider.
-- `ONEAI_MODEL` — model identifier supplied by the provider.
-- `CORS_ORIGINS` — comma-separated allowed origins; configure this for production.
+Never put API keys in frontend code or commit real keys.
 
-Set secrets in the hosting provider's environment settings. Do not commit real API keys.
+## Deploy
+A Render Blueprint is provided in `render.yaml`. Create a new Web Service from this repository and set the secrets in Render's environment dashboard. The blueprint requests a persistent disk for SQLite. Free hosting availability and persistent-disk pricing/eligibility depend on Render's current plan; verify before creating the service. GitHub Secrets are not automatically copied to Render.
 
-## Current limitations
+## Security and limits
+Uploads are limited to 8 MB and supported file extensions. Extracted content is truncated before use. Research results are untrusted external content. Add authentication and per-user authorization before exposing this publicly to multiple users; current session IDs are client-generated and are not an authentication boundary.
 
-Persistent database memory, user authentication, web research, and file analysis are not implemented in this migration yet. Browser voice input uses speech recognition where the browser supports it; it is not server-side voice generation. Android APK packaging is intentionally out of scope for this branch.
+## Voice
+Speech recognition and speech synthesis are browser features and availability varies, especially on iOS Safari. This is not a native always-listening assistant.
+
+## Not included
+Android APK packaging is intentionally out of scope. Live code editing of external repositories and autonomous actions are not enabled.
