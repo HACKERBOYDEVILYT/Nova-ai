@@ -2,9 +2,9 @@ name: JARVIS X CI
 
 on:
   push:
-    branches: [jarvis-x]
+    branches: [main, jarvis-x-migration]
   pull_request:
-    branches: [jarvis-x]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,10 +16,8 @@ jobs:
     env:
       PYTHONPATH: .
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
