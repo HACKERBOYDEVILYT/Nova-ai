@@ -1,15 +1,14 @@
 # JARVIS X
 
-A mobile-first Bengali/English personal AI assistant. This repository is being migrated from the legacy Streamlit app to a FastAPI + installable PWA architecture.
+A mobile-first Bengali/English personal AI assistant with a FastAPI backend and installable web app (PWA).
 
-## Current status
-
-- FastAPI backend scaffold: `backend/main.py`
-- Mobile-first PWA interface: `web/`
-- Browser speech recognition where supported
-- Server-side AI provider integration; API keys are never placed in browser code
-- Health endpoint: `GET /api/health`
-- Chat endpoint: `POST /api/chat`
+## Features currently present
+- FastAPI health and chat endpoints
+- Gemini streaming as the primary AI provider
+- Optional OpenAI-compatible One AI provider
+- Server-side API key handling (never expose keys in browser code)
+- Browser speech-to-text where supported
+- Basic API tests and GitHub Actions CI
 
 ## Run locally
 
@@ -20,18 +19,22 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-# Set OPENAI_API_KEY in .env (keep it secret)
 uvicorn backend.main:app --host 0.0.0.0 --port 8000
 ```
 
 Open http://localhost:8000.
 
-## Environment
+## Environment variables
 
-- `OPENAI_API_KEY`: required for AI replies; set only in the server environment.
-- `OPENAI_MODEL`: optional, defaults to `gpt-4o-mini`.
-- `CORS_ORIGINS`: comma-separated allowed origins. Set this to the production frontend origin before deployment.
+- `GEMINI_API_KEY` — Gemini API key (primary provider).
+- `GEMINI_MODEL` — optional Gemini model; defaults to `gemini-2.5-flash`.
+- `ONEAIAPIKEY` — optional One AI API key.
+- `ONEAI_BASE_URL` — exact OpenAI-compatible API base URL supplied by the One AI provider.
+- `ONEAI_MODEL` — model identifier supplied by the provider.
+- `CORS_ORIGINS` — comma-separated allowed origins; configure this for production.
 
-## Important
+Set secrets in the hosting provider's environment settings. Do not commit real API keys.
 
-This is the initial migration scaffold, not a completed production release. Persistent memory, streaming responses, file analysis, authenticated accounts, and native Android packaging still need implementation and testing. Never commit real API keys.
+## Current limitations
+
+Persistent database memory, user authentication, web research, and file analysis are not implemented in this migration yet. Browser voice input uses speech recognition where the browser supports it; it is not server-side voice generation. Android APK packaging is intentionally out of scope for this branch.
