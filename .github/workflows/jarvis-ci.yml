@@ -26,5 +26,7 @@ jobs:
           pip install pytest httpx
       - name: Compile Python
         run: python -m compileall -q backend
+      - name: Check frontend JavaScript
+        run: node --check web/assets/app.js
       - name: Run API tests
         run: pytest -q
