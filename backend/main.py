@@ -129,6 +129,8 @@ async def chat_stream(payload: ChatRequest):
 
 @app.post("/api/chat")
 async def chat(payload: ChatRequest):
+    if not any(configured_providers().values()):
+        raise HTTPException(status_code=503, detail="Add GEMINI_API_KEY, or configure ONEAIAPIKEY and ONEAI_BASE_URL.")
     parts = []
     try:
         async for part in _reply_stream(payload):
