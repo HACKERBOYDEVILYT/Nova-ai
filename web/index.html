@@ -17,7 +17,7 @@
 </section>
 <section id="research-panel" class="panel"><h3>Web Research</h3><p>ওয়েবে খুঁজে ফলাফল ও সোর্স দেখো।</p><form id="research-form"><input id="research-query" placeholder="কী বিষয়ে খুঁজব?" required maxlength="500"><button type="submit" id="research-send">Search ↗</button></form><div id="research-results" class="result-list"></div></section>
 <section id="files-panel" class="panel"><h3>File Analysis</h3><p>TXT, MD, CSV, JSON, PDF, DOCX, XLSX · সর্বোচ্চ 8 MB</p><label class="file-picker">ফাইল নির্বাচন করো<input id="file-input" type="file" accept=".txt,.md,.csv,.json,.pdf,.docx,.xlsx"></label><div id="file-result" class="file-result">ফাইল আপলোড করলে লেখা বের করে Chat-এ বিশ্লেষণ করতে পারবে।</div></section>
-<section id="memory-panel" class="panel"><div class="panel-heading"><div><h3>Conversation Memory</h3><p>এই ডিভাইসের সেশনের কথোপকথন SQLite-এ রাখা হয়।</p></div><button id="clear-memory" class="danger" type="button">Clear</button></div><div id="memory-list" class="result-list"></div></section>
+<section id="memory-panel" class="panel"><div class="panel-heading"><div><h3>Conversation Memory</h3><p>এই ডিভাইসের সেশনের কথোপকথন SQLite-এ রাখা হয়।</p></div><button id="clear-memory" class="danger" type="button">Clear</button></div><form id="note-form" class="note-form"><input id="note-title" placeholder="নোটের শিরোনাম" maxlength="120" required><textarea id="note-content" rows="2" placeholder="গুরুত্বপূর্ণ তথ্য মনে রাখতে লিখো..." maxlength="10000" required></textarea><button type="submit">Save Note</button></form><div id="memory-list" class="result-list"></div></section>
 <footer>JARVIS X · API keys stay on server · <span id="voice-state">Browser voice availability varies</span></footer>
 </main><script src="/assets/app.js" defer></script>
 </body></html>
