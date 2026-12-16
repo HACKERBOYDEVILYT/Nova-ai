@@ -1,1 +1,5 @@
-const CACHE="jarvis-x-v1";self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(["/","/assets/style.css","/assets/app.js","/assets/manifest.webmanifest"]))));self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).pathname.startsWith("/api/"))return;e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request)))})
+const CACHE="jarvis-x-v2";
+const ASSETS=["/","/assets/style.css","/assets/app.js","/assets/manifest.webmanifest"];
+self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",event=>{if(event.request.method!=="GET"||new URL(event.request.url).pathname.startsWith("/api/"))return;event.respondWith(caches.match(event.request).then(hit=>hit||fetch(event.request)))});
