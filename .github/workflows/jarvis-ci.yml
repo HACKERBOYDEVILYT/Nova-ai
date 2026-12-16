@@ -1,0 +1,32 @@
+name: JARVIS X CI
+on:
+  push:
+    branches: [main, jarvis-x-migration]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: .
+      JARVIS_DB_PATH: /tmp/jarvis-ci.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest httpx
+      - name: Compile Python
+        run: python -m compileall -q backend
+      - name: Check frontend JavaScript
+        run: node --check web/assets/app.js
+      - name: Run API tests
+        run: pytest -q
